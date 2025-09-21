@@ -1,0 +1,123 @@
+<div class="homepage">
+  <!-- Navigation Header -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <span class="brand-icon">📦</span>
+        <span class="brand-text">OrderFlow</span>
+      </div>
+      <div class="nav-actions">
+        <button class="btn btn-outline" (click)="onLogin()">
+          Login
+        </button>
+        <button class="btn btn-primary" (click)="onRegister()">
+          Get Started
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1 class="hero-title">{{ title }}</h1>
+        <p class="hero-subtitle">{{ subtitle }}</p>
+        <div class="hero-buttons">
+          <button class="btn btn-primary btn-large" (click)="onRegister()">
+            Start Free Trial
+          </button>
+          <button class="btn btn-secondary btn-large" (click)="onLearnMore()">
+            Watch Demo
+          </button>
+        </div>
+        <div class="trust-indicators">
+          <span class="trust-item">✓ 14-day free trial</span>
+          <span class="trust-item">✓ No credit card required</span>
+          <span class="trust-item">✓ Setup in 5 minutes</span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="dashboard-preview">
+          <div class="dashboard-header">
+            <div class="dashboard-nav">
+              <span class="nav-item active">Dashboard</span>
+              <span class="nav-item">Orders</span>
+              <span class="nav-item">Inventory</span>
+              <span class="nav-item">Analytics</span>
+            </div>
+          </div>
+          <div class="dashboard-content">
+            <div class="stats-row">
+              <div class="stat-card">
+                <div class="stat-number">1,234</div>
+                <div class="stat-label">Today's Orders</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-number">$45.2K</div>
+                <div class="stat-label">Revenue</div>
+              </div>
+            </div>
+            <div class="chart-area">
+              <div class="chart-bars">
+                <div class="bar" style="height: 60%"></div>
+                <div class="bar" style="height: 80%"></div>
+                <div class="bar" style="height: 45%"></div>
+                <div class="bar" style="height: 90%"></div>
+                <div class="bar" style="height: 70%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Everything you need to manage orders efficiently</h2>
+        <p class="section-subtitle">Powerful features designed to streamline your business operations</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card" *ngFor="let feature of features">
+          <div class="feature-icon">{{ feature.icon }}</div>
+          <h3 class="feature-title">{{ feature.title }}</h3>
+          <p class="feature-description">{{ feature.description }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="stats-section">
+    <div class="container">
+      <h2 class="stats-title">Trusted by businesses worldwide</h2>
+      <div class="stats-grid">
+        <div class="stat-item" *ngFor="let stat of stats">
+          <div class="stat-number">{{ stat.number }}</div>
+          <div class="stat-label">{{ stat.label }}</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-content">
+        <h2 class="cta-title">Ready to transform your order management?</h2>
+        <p class="cta-subtitle">Join thousands of businesses already using OrderFlow to streamline their operations.</p>
+        <div class="cta-buttons">
+          <button class="btn btn-primary btn-large" (click)="onRegister()">
+            Start Your Free Trial
+          </button>
+          <button class="btn btn-outline btn-large" (click)="onLogin()">
+            Sign In
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

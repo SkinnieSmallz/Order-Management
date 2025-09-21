@@ -1,0 +1,301 @@
+<div class="register-page">
+  <!-- Header -->
+  <header class="register-header">
+    <div class="header-content">
+      <div class="brand" (click)="goToHome()">
+        <span class="brand-icon">📦</span>
+        <span class="brand-text">OrderFlow</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="register-main">
+    <div class="register-container">
+      <!-- Left Side - Visual -->
+      <div class="register-visual-section">
+        <div class="visual-content">
+          <div class="visual-icon">🚀</div>
+          <h2 class="visual-title">Start Your Journey</h2>
+          <p class="visual-description">
+            Join thousands of businesses streamlining their order management with OrderFlow's powerful platform.
+          </p>
+          <div class="benefits-list">
+            <div class="benefit-item">
+              <span class="benefit-icon">✨</span>
+              <div class="benefit-text">
+                <h4>Free 14-day trial</h4>
+                <p>No credit card required</p>
+              </div>
+            </div>
+            <div class="benefit-item">
+              <span class="benefit-icon">⚡</span>
+              <div class="benefit-text">
+                <h4>Quick setup</h4>
+                <p>Get started in under 5 minutes</p>
+              </div>
+            </div>
+            <div class="benefit-item">
+              <span class="benefit-icon">🎯</span>
+              <div class="benefit-text">
+                <h4>Instant results</h4>
+                <p>See improvements from day one</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Side - Form -->
+      <div class="register-form-section">
+        <div class="form-container">
+          <!-- Success Message -->
+          <div class="success-message" *ngIf="registrationSuccess">
+            <div class="success-icon">🎉</div>
+            <h2 class="success-title">Welcome to OrderFlow!</h2>
+            <p class="success-text">Your account has been created successfully. Redirecting you to login...</p>
+            <div class="success-spinner">
+              <span class="spinner"></span>
+            </div>
+          </div>
+
+          <!-- Registration Form -->
+          <div class="form-content" *ngIf="!registrationSuccess">
+            <!-- API Error Message -->
+            <div class="api-error-message" *ngIf="apiError">
+              <div class="error-content">
+                <span class="error-icon">❌</span>
+                <div class="error-text">
+                  <strong>Registration Failed</strong>
+                  <p>{{ apiError }}</p>
+                </div>
+                <button type="button" class="error-close" (click)="clearApiError()">×</button>
+              </div>
+            </div>
+
+            <div class="form-header">
+              <h1 class="form-title">Create your account</h1>
+              <p class="form-subtitle">Get started with OrderFlow today</p>
+            </div>
+
+            <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="register-form">
+              <!-- Email Field -->
+              <div class="form-group">
+                <label for="email" class="form-label">Email Address *</label>
+                <div class="input-container">
+                  <input
+                    type="email"
+                    id="email"
+                    formControlName="email"
+                    class="form-input"
+                    [class.error]="hasError('email')"
+                    placeholder="Enter your email address"
+                    (input)="clearApiError()"
+                  >
+                  <span class="input-icon">📧</span>
+                </div>
+                <div class="error-message" *ngIf="hasError('email')">
+                  <span class="error-icon">⚠️</span>
+                  {{ getEmailError() }}
+                </div>
+              </div>
+
+              <!-- Name Fields Row -->
+              <div class="form-row">
+                <!-- First Name -->
+                <div class="form-group">
+                  <label for="firstName" class="form-label">First Name *</label>
+                  <div class="input-container">
+                    <input
+                      type="text"
+                      id="firstName"
+                      formControlName="firstName"
+                      class="form-input"
+                      [class.error]="hasError('firstName')"
+                      placeholder="First name"
+                    >
+                    <span class="input-icon">👤</span>
+                  </div>
+                  <div class="error-message" *ngIf="hasError('firstName')">
+                    <span class="error-icon">⚠️</span>
+                    {{ getFirstNameError() }}
+                  </div>
+                </div>
+
+                <!-- Last Name -->
+                <div class="form-group">
+                  <label for="lastName" class="form-label">Last Name *</label>
+                  <div class="input-container">
+                    <input
+                      type="text"
+                      id="lastName"
+                      formControlName="lastName"
+                      class="form-input"
+                      [class.error]="hasError('lastName')"
+                      placeholder="Last name"
+                    >
+                    <span class="input-icon">👤</span>
+                  </div>
+                  <div class="error-message" *ngIf="hasError('lastName')">
+                    <span class="error-icon">⚠️</span>
+                    {{ getLastNameError() }}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Contact Number Field -->
+              <div class="form-group">
+                <label for="contactNumber" class="form-label">Contact Number *</label>
+                <div class="input-container">
+                  <input
+                    type="tel"
+                    id="contactNumber"
+                    formControlName="contactNumber"
+                    class="form-input"
+                    [class.error]="hasError('contactNumber')"
+                    placeholder="(555) 123-4567"
+                    (input)="onPhoneInput($event); clearApiError()"
+                  >
+                  <span class="input-icon">📞</span>
+                </div>
+                <div class="error-message" *ngIf="hasError('contactNumber')">
+                  <span class="error-icon">⚠️</span>
+                  {{ getContactNumberError() }}
+                </div>
+              </div>
+
+              <!-- Password Field -->
+              <div class="form-group">
+                <label for="password" class="form-label">Password *</label>
+                <div class="input-container">
+                  <input
+                    [type]="showPassword ? 'text' : 'password'"
+                    id="password"
+                    formControlName="password"
+                    class="form-input"
+                    [class.error]="hasError('password')"
+                    placeholder="Create a secure password"
+                    (input)="clearApiError()"
+                  >
+                  <button
+                    type="button"
+                    class="password-toggle"
+                    (click)="togglePasswordVisibility()"
+                  >
+                    {{ showPassword ? '🙈' : '👁️' }}
+                  </button>
+                </div>
+                
+                <!-- Password Error -->
+                <div class="error-message" *ngIf="hasError('password') && password?.errors?.['required']">
+                  <span class="error-icon">⚠️</span>
+                  {{ getPasswordError() }}
+                </div>
+
+                <!-- Password Requirements -->
+                <div class="password-requirements" *ngIf="password?.value && password?.errors?.['passwordRequirements']">
+                  <p class="requirements-title">Password must contain:</p>
+                  <ul class="requirements-list">
+                    <li [class.valid]="getPasswordRequirements()?.isValidLength">
+                      <span class="requirement-icon">{{ getPasswordRequirements()?.isValidLength ? '✅' : '❌' }}</span>
+                      At least 6 characters
+                    </li>
+                    <li [class.valid]="getPasswordRequirements()?.hasUpperCase">
+                      <span class="requirement-icon">{{ getPasswordRequirements()?.hasUpperCase ? '✅' : '❌' }}</span>
+                      One uppercase letter
+                    </li>
+                    <li [class.valid]="getPasswordRequirements()?.hasLowerCase">
+                      <span class="requirement-icon">{{ getPasswordRequirements()?.hasLowerCase ? '✅' : '❌' }}</span>
+                      One lowercase letter
+                    </li>
+                    <li [class.valid]="getPasswordRequirements()?.hasNumeric">
+                      <span class="requirement-icon">{{ getPasswordRequirements()?.hasNumeric ? '✅' : '❌' }}</span>
+                      One number
+                    </li>
+                    <li [class.valid]="getPasswordRequirements()?.hasSpecialChar">
+                      <span class="requirement-icon">{{ getPasswordRequirements()?.hasSpecialChar ? '✅' : '❌' }}</span>
+                      One special character
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Confirm Password Field -->
+              <div class="form-group">
+                <label for="confirmPassword" class="form-label">Confirm Password *</label>
+                <div class="input-container">
+                  <input
+                    [type]="showConfirmPassword ? 'text' : 'password'"
+                    id="confirmPassword"
+                    formControlName="confirmPassword"
+                    class="form-input"
+                    [class.error]="hasError('confirmPassword')"
+                    placeholder="Confirm your password"
+                    (input)="clearApiError()"
+                  >
+                  <button
+                    type="button"
+                    class="password-toggle"
+                    (click)="toggleConfirmPasswordVisibility()"
+                  >
+                    {{ showConfirmPassword ? '🙈' : '👁️' }}
+                  </button>
+                </div>
+                <div class="error-message" *ngIf="hasError('confirmPassword')">
+                  <span class="error-icon">⚠️</span>
+                  {{ getConfirmPasswordError() }}
+                </div>
+              </div>  
+
+              <!-- Terms and Conditions -->
+              <div class="form-group">
+                <label class="checkbox-container">
+                  <input 
+                    type="checkbox" 
+                    formControlName="agreeToTerms"
+                    class="checkbox"
+                    [class.error]="hasError('agreeToTerms')"
+                  >
+                  <span class="checkmark" [class.error]="hasError('agreeToTerms')"></span>
+                  <span class="checkbox-text">
+                    I agree to the 
+                    <a href="#" class="terms-link">Terms of Service</a> 
+                    and 
+                    <a href="#" class="terms-link">Privacy Policy</a> *
+                  </span>
+                </label>
+                <div class="error-message" *ngIf="hasError('agreeToTerms')">
+                  <span class="error-icon">⚠️</span>
+                  {{ getTermsError() }}
+                </div>
+              </div>
+
+              <!-- Submit Button -->
+              <button
+                type="submit"
+                class="submit-btn"
+                [disabled]="isLoading"
+                [class.loading]="isLoading"
+              >
+                <span *ngIf="!isLoading">Create Account</span>
+                <span *ngIf="isLoading" class="loading-spinner">
+                  <span class="spinner"></span>
+                  Creating account...
+                </span>
+              </button>
+            </form>
+
+            <!-- Login Link -->
+            <div class="login-link">
+              <p>Already have an account? 
+                <button type="button" class="link-btn" (click)="goToLogin()">
+                  Sign in here
+                </button>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>

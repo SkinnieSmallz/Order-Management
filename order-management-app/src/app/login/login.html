@@ -1,0 +1,174 @@
+<div class="login-page">
+  <header class="login-header">
+    <div class="header-content">
+      <div class="brand" (click)="goToHome()">
+        <span class="brand-icon">📦</span>
+        <span class="brand-text">OrderFlow</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="login-main">
+    <div class="login-container">
+      <div class="login-form-section">
+        <div class="form-container">
+          
+          <div class="success-message" *ngIf="registrationMessage">
+            <div class="success-content">
+              <span class="success-icon">🎉</span>
+              <div class="success-text">
+                <strong>Welcome!</strong>
+                <p>{{ registrationMessage }}</p>
+              </div>
+              <button type="button" class="message-close" (click)="clearMessages()">×</button>
+            </div>
+          </div>
+
+          <div class="api-error-message" *ngIf="apiError">
+            <div class="error-content">
+              <span class="error-icon">❌</span>
+              <div class="error-text">
+                <strong>Login Failed</strong>
+                <p>{{ apiError }}</p>
+              </div>
+              <button type="button" class="error-close" (click)="clearMessages()">×</button>
+            </div>
+          </div>
+
+          <div class="form-header">
+            <h1 class="form-title">Welcome back</h1>
+            <p class="form-subtitle">Sign in to your OrderFlow account</p>
+          </div>
+
+          <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+            
+            <div class="form-group">
+              <label for="email" class="form-label">Email Address</label>
+              <div class="input-container">
+                <input
+                  type="email"
+                  id="email"
+                  formControlName="email"
+                  class="form-input"
+                  [class.error]="hasError('email')"
+                  placeholder="Enter your email"
+                  (input)="clearMessages()"
+                >
+                <span class="input-icon">📧</span>
+              </div>
+              <div class="error-message" *ngIf="hasError('email')">
+                {{ getEmailError() }}
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="password" class="form-label">Password</label>
+              <div class="input-container">
+                <input
+                  [type]="showPassword ? 'text' : 'password'"
+                  id="password"
+                  formControlName="password"
+                  class="form-input"
+                  [class.error]="hasError('password')"
+                  placeholder="Enter your password"
+                  (input)="clearMessages()"
+                >
+                <button
+                  type="button"
+                  class="password-toggle"
+                  (click)="togglePasswordVisibility()"
+                >
+                  {{ showPassword ? '🙈' : '👁️' }}
+                </button>
+              </div>
+              
+              <div class="error-message" *ngIf="hasError('password') && password?.errors?.['required']">
+                {{ getPasswordError() }}
+              </div>
+
+              <div class="password-requirements" *ngIf="password?.value && password?.errors?.['passwordRequirements']">
+                <p class="requirements-title">Password must contain:</p>
+                <ul class="requirements-list">
+                  <li [class.valid]="getPasswordRequirements()?.isValidLength">
+                    <span class="requirement-icon">{{ getPasswordRequirements()?.isValidLength ? '✅' : '❌' }}</span>
+                    At least 6 characters
+                  </li>
+                  <li [class.valid]="getPasswordRequirements()?.hasUpperCase">
+                    <span class="requirement-icon">{{ getPasswordRequirements()?.hasUpperCase ? '✅' : '❌' }}</span>
+                    One uppercase letter
+                  </li>
+                  <li [class.valid]="getPasswordRequirements()?.hasLowerCase">
+                    <span class="requirement-icon">{{ getPasswordRequirements()?.hasLowerCase ? '✅' : '❌' }}</span>
+                    One lowercase letter
+                  </li>
+                  <li [class.valid]="getPasswordRequirements()?.hasNumeric">
+                    <span class="requirement-icon">{{ getPasswordRequirements()?.hasNumeric ? '✅' : '❌' }}</span>
+                    One number
+                  </li>
+                  <li [class.valid]="getPasswordRequirements()?.hasSpecialChar">
+                    <span class="requirement-icon">{{ getPasswordRequirements()?.hasSpecialChar ? '✅' : '❌' }}</span>
+                    One special character
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="form-options">
+              <label class="checkbox-container">
+                <input type="checkbox" class="checkbox">
+                <span class="checkmark"></span>
+                Remember me
+              </label>
+              <a href="#" class="forgot-password">Forgot password?</a>
+            </div>
+
+            <button
+              type="submit"
+              class="submit-btn"
+              [disabled]="isLoading"
+              [class.loading]="isLoading"
+            >
+              <span *ngIf="!isLoading">Sign In</span>
+              <span *ngIf="isLoading" class="loading-spinner">
+                <span class="spinner"></span>
+                Signing in...
+              </span>
+            </button>
+          </form>
+
+          <div class="register-link">
+            <p>Don't have an account? 
+              <button type="button" class="link-btn" (click)="goToRegister()">
+                Sign up here
+              </button>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="login-visual-section">
+        <div class="visual-content">
+          <div class="visual-icon">📊</div>
+          <h2 class="visual-title">Manage Orders Like a Pro</h2>
+          <p class="visual-description">
+            Access your dashboard to track orders, manage inventory, and grow your business with powerful analytics.
+          </p>
+          <div class="feature-highlights">
+            <div class="highlight-item">
+              <span class="highlight-icon">⚡</span>
+              <span>Real-time tracking</span>
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-icon">📈</span>
+              <span>Advanced analytics</span>
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-icon">🔒</span>
+              <span>Secure & reliable</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
